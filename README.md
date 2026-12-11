@@ -1,6 +1,12 @@
-# whatsapp-api-custom-notifier
+# whatsapp-api-custom-notifier (Evolution API)
 
-Custom Home Assistant `notify` integration updated for **Evolution API** (v2 by default, with optional v1 compatibility).
+> **Backend updated:** This Home Assistant custom `notify` integration now uses **[Evolution API](https://github.com/EvolutionAPI/evolution-api)** (v2 by default, with optional v1 compatibility), replacing the previous `chrishubert/whatsapp-web-api` backend used in `v1.0`.
+
+## Requirements
+
+- A running **[Evolution API](https://github.com/EvolutionAPI/evolution-api)** server (v2 recommended, or v1 with `api_version: v1`)
+- An active WhatsApp instance connected in Evolution API
+- Your Evolution API key (`apikey`)
 
 ## Configuration (`configuration.yaml`)
 
@@ -71,3 +77,9 @@ data:
 ```
 
 You can also pass `url` or `media` (HTTP/HTTPS URL or Base64), plus optional `mediatype` (`image`, `video`, `document`), `mimetype`, `fileName`, `caption`, `delay`, and `linkPreview`.
+
+## Migrating from v1.0 (`whatsapp-web-api`)
+
+- Replace the old `/client/sendMessage/<session>` URL with your Evolution API base URL plus `instance` (or the full `/message/sendText/<instance>` endpoint).
+- Set `token` (or `apikey`) to your Evolution API key (sent via the `apikey` header instead of `x-api-key`).
+- Individual targets can use plain phone numbers with country and area code (for example `5511999999999`); existing `@c.us` targets still work and are normalized automatically.
