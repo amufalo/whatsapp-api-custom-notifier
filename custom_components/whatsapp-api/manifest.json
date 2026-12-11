@@ -1,12 +1,14 @@
 {
-    "domain": "whatsapp-api",
-    "name": "whatsapp notifier based on whatsapp-api",
-    "codeowners": [
+  "domain": "whatsapp-api",
+  "name": "WhatsApp Notifier (Evolution API)",
+  "codeowners": [
     "@amufalo"
-    ],
-    "documentation": "https://github.com/amufalo/whatsapp-api-custom-notifier",
-    "iot_class": "local_polling",
-    "issue_tracker": "https://github.com/amufalo/whatsapp-api-custom-notifier/issues",
-    "requirements": ["requests"],
-    "version": "0.1.0"
+  ],
+  "documentation": "https://github.com/amufalo/whatsapp-api-custom-notifier",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/amufalo/whatsapp-api-custom-notifier/issues",
+  "requirements": [
+    "requests"
+  ],
+  "version": "0.2.0"
 }

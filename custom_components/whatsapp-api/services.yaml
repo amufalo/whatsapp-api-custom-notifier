@@ -1,8 +1,22 @@
 notify:
-  name: whatsapp-api-custom-notifier
-  description: Send a notification using Whatsapp-api
+  name: WhatsApp Notifier (Evolution API)
+  description: Send text or media notifications to WhatsApp using Evolution API.
   fields:
     message:
       name: Message
-      description: The message to send
+      description: The message text (or media caption) to send.
       example: 'Hello, World!'
+    title:
+      name: Title
+      description: Optional bold header prepended above the message.
+      example: 'Home Alert'
+    target:
+      name: Target
+      description: Phone number with country code (e.g. 5511999999999) or group JID (e.g. 120363000000000000@g.us).
+      example: '5511999999999'
+    data:
+      name: Extra data
+      description: Optional Evolution API parameters (media, file, url, mediatype, mimetype, fileName, caption, delay, linkPreview).
+      example:
+        delay: 1200
+        linkPreview: false
